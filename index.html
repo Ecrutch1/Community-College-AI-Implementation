@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn2Implement AI — Community College AI Transformation Studio (PoC v1.0)</title>
+<style>
+  :root {
+    --primary: #0F2B46;
+    --primary-light: #1E4468;
+    --accent: #D97706;
+    --accent-soft: #FEF3C7;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --success: #059669;
+    --success-soft: #D1FAE5;
+    --danger: #DC2626;
+    --danger-soft: #FEE2E2;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(15, 43, 70, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-top {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .brand-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    color: #FDE68A;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.35rem;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #CBD5E1;
+  }
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  select, input[type="text"], textarea {
+    font-family: inherit;
+    font-size: 0.88rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+  }
+  .persona-select {
+    background: var(--primary-light);
+    color: #fff;
+    border-color: rgba(255,255,255,0.25);
+    font-weight: 500;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #B45309; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-outline { background: transparent; border-color: rgba(255,255,255,0.3); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .btn-light { background: #fff; border-color: var(--border); color: var(--text); }
+  .btn-light:hover { background: #F1F5F9; }
+
+  nav.workspace-tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .tabs-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.25rem;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem 3rem;
+  }
+  .progress-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .progress-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .metric-pill strong { color: var(--primary); font-size: 0.95rem; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+    color: var(--primary);
+  }
+  .cite-badge {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 0.25rem;
+    vertical-align: middle;
+  }
+  .cite-badge:hover { background: #DBEAFE; }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  .callout-blue {
+    border-left-color: var(--primary);
+    background: #F1F5F9;
+  }
+  .drill-box {
+    background: #F8FAFC;
+    border: 1px dashed #94A3B8;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+
+  .option-label {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .option-label:hover { background: #F1F5F9; }
+  .feedback-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .feedback-ok { background: var(--success-soft); color: #065F46; }
+  .feedback-warn { background: var(--danger-soft); color: #991B1B; }
+
+  .pillar-row {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .pillar-row:last-child { border-bottom: none; }
+  .score-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .score-btn {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .score-btn.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+
+  .phase-block {
+    border-left: 3px solid var(--primary);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .generated-doc {
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 1.25rem;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    justify-content: flex-end;
+    z-index: 50;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer-panel {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: #E2E8F0;
+    color: #334155;
+  }
+  .disclaimer-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  @media print {
+    nav.workspace-tabs, .header-controls, .btn { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <span class="brand-badge">Learn2Implement AI · Runtime Engine v1.0</span>
+      <h1 id="app-title">Loading...</h1>
+      <p id="app-subtitle"></p>
+    </div>
+    <div class="header-controls">
+      <label for="persona-filter" style="font-size:0.8rem;color:#CBD5E1;">Stakeholder View:</label>
+      <select id="persona-filter" class="persona-select" aria-label="Select Stakeholder Role"></select>
+      <button class="btn btn-outline" onclick="L2I.State.exportJSON()">⬇ Backup State</button>
+      <button class="btn btn-accent" onclick="L2I.Exporter.downloadExecutiveBrief()">📄 Export Action Plan (.md)</button>
+    </div>
+  </div>
+</header>
+
+<nav class="workspace-tabs" aria-label="Application Workspaces">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="overview" onclick="L2I.Router.switchTab('overview')">1. Overview &amp; Source Registry</button>
+    <button class="tab-btn" data-tab="learning" onclick="L2I.Router.switchTab('learning')">2. Learning Center</button>
+    <button class="tab-btn" data-tab="assessment" onclick="L2I.Router.switchTab('assessment')">3. 4-Level Assessment</button>
+    <button class="tab-btn" data-tab="implementation" onclick="L2I.Router.switchTab('implementation')">4. Implementation Studio</button>
+    <button class="tab-btn" data-tab="validation" onclick="L2I.Router.switchTab('validation')">5. Outcome Validation</button>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="progress-strip">
+    <div class="progress-metrics">
+      <span class="metric-pill">Lessons Completed: <strong id="stat-lessons">0 / 3</strong></span>
+      <span class="metric-pill">Recall Quiz Score: <strong id="stat-quiz">0 / 3</strong></span>
+      <span class="metric-pill">Readiness Score: <strong id="stat-readiness">Not Scored</strong></span>
+      <span class="metric-pill">Level 4 Competency: <strong id="stat-level4">In Progress</strong></span>
+    </div>
+    <button class="btn btn-light" onclick="L2I.State.reset()">Reset Local Progress</button>
+  </div>
+
+  <!-- WORKSPACE 1: OVERVIEW & SOURCES -->
+  <section id="tab-overview" class="workspace-view">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Purpose &amp; Transformation Outcomes</h2>
+        <p id="overview-purpose"></p>
+        <h3>Prerequisites</h3>
+        <ul id="overview-prereqs"></ul>
+        <h3>Target Institutional Outcomes</h3>
+        <ul id="overview-outcomes"></ul>
+      </div>
+      <div class="card">
+        <h2>Core Terminology &amp; Frameworks</h2>
+        <div id="glossary-list"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Verified Multi-Source Knowledge Registry (10 Canonical Sources)</h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);">Every module, diagnostic question, and implementation recommendation maintains strict traceability back to its original source. Click any <code>[SRC-XX]</code> badge anywhere in the app to inspect provenance.</p>
+      <div id="source-registry-list"></div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE 2: LEARNING CENTER -->
+  <section id="tab-learning" class="workspace-view" style="display:none;">
+    <div id="modules-container"></div>
+  </section>
+
+  <!-- WORKSPACE 3: 4-LEVEL ASSESSMENT -->
+  <section id="tab-assessment" class="workspace-view" style="display:none;">
+    <div class="card">
+      <h2>Level 1 — Knowledge Recall Check</h2>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Level 2 — Conceptual Comprehension Reflection</h2>
+        <div id="comprehension-container"></div>
+      </div>
+      <div class="card">
+        <h2>Level 3 — Applied Governance Scenario</h2>
+        <div id="scenario-container"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Level 4 — Demonstrated Competency Gate</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);">Passing multiple-choice questions does not establish institutional readiness. Complete all three execution deliverables in the <strong>Implementation Studio</strong> to unlock Level 4 Competency:</p>
+      <ul id="level4-checklist"></ul>
+    </div>
+  </section>
+
+  <!-- WORKSPACE 4: IMPLEMENTATION STUDIO -->
+  <section id="tab-implementation" class="workspace-view" style="display:none;">
+    <div class="card">
+      <h2 id="impl-title"></h2>
+      <p id="impl-intro" style="color:var(--text-muted);"></p>
+    </div>
+    <div id="widgets-container"></div>
+  </section>
+
+  <!-- WORKSPACE 5: OUTCOME VALIDATION -->
+  <section id="tab-validation" class="workspace-view" style="display:none;">
+    <div class="card">
+      <h2>Institutional Outcome &amp; KPI Baseline Tracker</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);">Establish baseline and 90-day / 12-month target metrics to measure whether AI adoption produces verifiable student-success and operational results.</p>
+      <div id="kpi-container"></div>
+      <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="L2I.Exporter.downloadExecutiveBrief()">⬇ Download Complete Transformation Package (.md)</button>
+        <button class="btn btn-light" onclick="window.print()">🖨 Print / Save Executive Brief as PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="disclaimer-footer" id="app-disclaimer"></footer>
+</main>
+
+<!-- Citation Slide-Over Drawer -->
+<div id="citation-drawer" class="drawer-backdrop" onclick="if(event.target===this) L2I.Citations.close()">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <span class="tag" id="drawer-id">SRC-01</span>
+      <button class="btn btn-light" onclick="L2I.Citations.close()">✕ Close</button>
+    </div>
+    <h3 id="drawer-title" style="margin-top:0;color:var(--primary);"></h3>
+    <p><strong>Author / Organization:</strong> <span id="drawer-author"></span></p>
+    <p><strong>Publication Date:</strong> <span id="drawer-date"></span></p>
+    <p><strong>Rights Classification:</strong> <span class="tag" id="drawer-rights"></span></p>
+    <div class="callout callout-blue" id="drawer-notes"></div>
+    <p><a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Primary Source ↗</a></p>
+  </div>
+</div>
+
+<!-- Canonical JSON v1.0 Payload (Directly Assigned JS Object for Guaranteed iOS/iPadOS & Offline Compatibility) -->
+<script>
+window.L2I_SPEC = {
+  "$schema": "https://learn2implement.ai/schemas/canonical-app-v1.0.json",
+  "schema_version": "1.0.0",
+  "app_metadata": {
+    "project_id": "l2i-cc-ai-transformation-poc-v1",
+    "title": "Community College AI Transformation Studio",
+    "subtitle": "Learn2Implement AI Proof of Concept \u2014 Multi-Source Synthesis, Readiness Diagnostic & Roadmap Engine",
+    "domain_category": "organizational_transformation",
+    "deployment_mode": "mode_a_integrated",
+    "editorial_status": "verified",
+    "branding": {
+      "primary_color": "#0F2B46",
+      "accent_color": "#D97706",
+      "organization_name": "Learn2Implement AI \u00b7 Institutional Transformation Edition",
+      "disclaimer_text": "Grounded in Achieving the Dream (ATD), EDUCAUSE, CCCCO, T3 Advisory, JFF, AACC, NIST AI RMF, and WCCCD Action Priorities. AI-synthesized outputs require human leadership review before institutional adoption."
+    }
+  },
+  "personas": [
+    {
+      "id": "all",
+      "label": "All Stakeholders (Full View)",
+      "description": "Complete cross-institutional curriculum, diagnostics, and implementation tools"
+    },
+    {
+      "id": "role_exec",
+      "label": "Executive Cabinet & Trustees",
+      "description": "Strategic alignment, governance, risk tiers, and resource allocation"
+    },
+    {
+      "id": "role_faculty",
+      "label": "Faculty & Academic Affairs",
+      "description": "Pedagogical redesign, AI literacy, academic integrity, and gateway course companions"
+    },
+    {
+      "id": "role_student_services",
+      "label": "Student Services & Workforce",
+      "description": "Holistic advising, retention analytics, equity, and regional employer alignment"
+    },
+    {
+      "id": "role_it",
+      "label": "IT, IR & Data Governance",
+      "description": "Data privacy, FERPA compliance, infrastructure readiness, and vendor evaluation"
+    }
+  ],
+  "source_registry": [
+    {
+      "source_id": "SRC-01",
+      "title": "Creating the AI-Enabled Community College: A Roadmap for Using Generative AI to Accelerate Student Success",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://achievingthedream.org/wp-content/uploads/2025/07/ATD-AI-Task-Force-Report-Final-7-21-25.pdf",
+      "author_or_org": "Achieving the Dream (ATD) AI for All Task Force (with 2025 Annual Report & AI Challenge Overview)",
+      "publication_date": "2025-07-21",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Supplemental ATD sources indexed: ATD 2025 Annual Report (Dec 2025) & 'Turning the AI Challenge into an Opportunity' (achievingthedream.org)."
+    },
+    {
+      "source_id": "SRC-02",
+      "title": "WCCCD Artificial Intelligence Adoption Framework (Draft v19) & Cabinet Briefing Memo",
+      "source_type": "institutional_doc",
+      "url_or_ref": "https://ecrutch1.github.io/WCCCD-AI-Adoption/",
+      "author_or_org": "Wayne County Community College District (WCCCD)",
+      "publication_date": "2026-08-12",
+      "rights_classification": "proprietary_ip",
+      "conflicts_or_notes": "Establishes the permanent guardrail: 'AI does not make consequential decisions about people' and links every use case to 12 Action Priorities."
+    },
+    {
+      "source_id": "SRC-03",
+      "title": "CCC AI Mobilization Framework v1.3, AI Workplan v1.3 & Building Local Frameworks (ESS 26-52)",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://www.cccco.edu/wp-content/uploads/2025/07/ccc-ai-mobilization-framework-1.3-a11y.pdf",
+      "author_or_org": "California Community Colleges Chancellor's Office (CCCCO)",
+      "publication_date": "2026-08-01",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Includes guidance portal (ai.cccco.edu/guidance-and-policy/) and local teaching/learning framework memo (Aug 2026)."
+    },
+    {
+      "source_id": "SRC-04",
+      "title": "Adopting AI in Higher Education: Patterns, Challenges & Ten Lessons for Institutional Transformation",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://www.t3advisory.com/ai-for-institutional-transformation",
+      "author_or_org": "T3 Advisory",
+      "publication_date": "2026-01-29",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Highlights why most colleges remain stuck in isolated experimentation without cross-functional governance."
+    },
+    {
+      "source_id": "SRC-05",
+      "title": "EDUCAUSE Higher Education Generative AI Readiness & 2026 Workforce Research",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://www.educause.edu/",
+      "author_or_org": "EDUCAUSE",
+      "publication_date": "2026-05-01",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Finds 94% of higher ed professionals use AI at work while only 54% are aware of an institutional policy governing that use."
+    },
+    {
+      "source_id": "SRC-06",
+      "title": "AI Transformation Action Guide & AI-Ready Workforce Framework",
+      "source_type": "web_article",
+      "url_or_ref": "https://www.jff.org/idea/ai-transformation-action-guide/",
+      "author_or_org": "Jobs for the Future (JFF)",
+      "publication_date": "2026-02-15",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Focuses on employer alignment, stackable credentials, and AI-resilient early career pathways."
+    },
+    {
+      "source_id": "SRC-07",
+      "title": "Resilient by Design & AI Skills for All: Community Colleges Lead the Way",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://www.aacc.nche.edu/programs/resilient-by-design/",
+      "author_or_org": "American Association of Community Colleges (AACC) & ZogoTech",
+      "publication_date": "2026-01-08",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Pairs AACC's Resilient by Design (Oct 2025) with the Jan 2026 CEO Think Tank on data-driven student pathways."
+    },
+    {
+      "source_id": "SRC-08",
+      "title": "The 8 Pillars of AI Adoption: A Roadmap for Community College Leaders & NIST AI RMF",
+      "source_type": "web_article",
+      "url_or_ref": "https://www.graydi.us/blog/gray-insights/the-8-pillars-of-ai-adoption-a-roadmap-for-community-college-leaders",
+      "author_or_org": "Gray Decision Intelligence & NIST",
+      "publication_date": "2025-11-10",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Synthesizes Gray DI's 8 institutional pillars with federal NIST AI Risk Management Framework controls."
+    },
+    {
+      "source_id": "SRC-09",
+      "title": "Navigating AI Decisions & 'AI First, Human Always' Campus Case Studies",
+      "source_type": "pdf_report",
+      "url_or_ref": "https://belk-center.ced.ncsu.edu/wp-content/uploads/sites/128/2026/10/Navigating-AI-Decisions.pdf",
+      "author_or_org": "Belk Center (NC State) & Forsyth Tech Community College",
+      "publication_date": "2026-10-01",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Includes Forsyth Tech and NC Community College efficiency outcomes (200,000+ staff minutes saved)."
+    },
+    {
+      "source_id": "SRC-10",
+      "title": "CCC Futures Summit: Leading Community Colleges into the AI Future & Teaching Transformation",
+      "source_type": "youtube_video",
+      "url_or_ref": "https://www.youtube.com/watch?v=1XuT1g18MaE",
+      "author_or_org": "California Community Colleges Chancellor's Office (YouTube Panel)",
+      "publication_date": "2026-03-15",
+      "rights_classification": "open_license",
+      "conflicts_or_notes": "Multi-speaker leadership panel on moving from isolated pilots to system-wide student success."
+    }
+  ],
+  "learning_center": {
+    "overview": {
+      "purpose": "Equip community college leaders, faculty, student services staff, and IT teams to transition from ad-hoc generative AI experimentation to mission-aligned, equitable institutional transformation.",
+      "prerequisites": [
+        "Familiarity with community college governance, shared governance, or academic/student operations",
+        "Basic awareness of generative AI tools currently used by students and employees"
+      ],
+      "expected_outcomes": [
+        "Close the '94% usage vs. 54% policy awareness' governance gap using risk-tiered guardrails",
+        "Align AI pilots directly with institutional student-success and workforce priorities rather than technology novelty",
+        "Design zero-PII, faculty-endorsed student learning companions and high-touch advising workflows",
+        "Produce a customized 12-Month Institutional AI Implementation Roadmap and Acceptable Use Charter"
+      ]
+    },
+    "glossary": [
+      {
+        "term": "The Governance Gap (94% / 54% Divide)",
+        "definition": "EDUCAUSE 2026 research finding that 94% of higher education professionals use AI in their work while only 54% are aware of an institutional policy governing that use\u2014creating shadow AI and compliance exposure.",
+        "source_refs": [
+          "SRC-02",
+          "SRC-05"
+        ]
+      },
+      {
+        "term": "Mission-First Alignment Rule",
+        "definition": "The principle that every AI initiative must trace directly to an established institutional strategic priority (e.g., persistence, completion, workforce alignment) before any vendor or tool is selected.",
+        "source_refs": [
+          "SRC-01",
+          "SRC-02"
+        ]
+      },
+      {
+        "term": "Consequential Decision Red Line",
+        "definition": "A non-negotiable ethical and risk-tier boundary establishing that AI systems may inform, summarize, or draft communications, but never autonomously make consequential decisions about admissions, financial aid, grading, or employment.",
+        "source_refs": [
+          "SRC-02",
+          "SRC-08",
+          "SRC-09"
+        ]
+      },
+      {
+        "term": "Zero-FERPA Static Companion",
+        "definition": "An AI-designed interactive study application (such as the ENG 119 Companion) compiled at build time from a course syllabus that runs locally in the student's browser with zero server-side PII collection.",
+        "source_refs": [
+          "SRC-02"
+        ]
+      },
+      {
+        "term": "Pilot Purgatory (Experimentation Trap)",
+        "definition": "T3 Advisory's term for institutions where isolated faculty or IT experiments proliferate without shared data governance, professional development, or executive sponsorship to scale impact.",
+        "source_refs": [
+          "SRC-04",
+          "SRC-08"
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "module_id": "MOD-01",
+        "title": "Module 1: Closing the Governance Gap & Establishing Risk Tiers",
+        "target_personas": [
+          "all",
+          "role_exec",
+          "role_it"
+        ],
+        "difficulty_level": "beginner",
+        "lessons": [
+          {
+            "lesson_id": "LES-01-01",
+            "title": "Why Strategy Must Precede Software",
+            "content_blocks": [
+              {
+                "type": "narrative",
+                "heading": "The Reality on Campus Today",
+                "body_markdown": "Across community colleges nationwide, AI adoption is already happening\u2014largely informally. EDUCAUSE's 2026 workforce research reveals that **94% of higher education professionals** use AI tools on the job, yet only **54%** know of any governing campus policy. Simultaneously, Gartner warns that over **40% of agentic AI projects** risk cancellation by 2027 due to unclear value and weak controls.",
+                "source_refs": [
+                  "SRC-02",
+                  "SRC-05"
+                ]
+              },
+              {
+                "type": "key_framework",
+                "heading": "The Two-Foundation Governance Model",
+                "body_markdown": "Synthesizing Achieving the Dream's *AI-Enabled Community College* roadmap, the NIST AI Risk Management Framework, and WCCCD's Action Priorities yields a clear governance rule:\n\n1. **Anchor in Strategic Priorities:** Require every AI proposal to name the specific enrollment, retention, completion, or operational outcome it serves.\n2. **Enforce Risk-Tiered Guardrails:** Classify use cases from Tier 1 (low-risk administrative drafting) to Tier 3 (student-facing or agentic workflows), maintaining one permanent red line: **AI never makes consequential decisions about people.**",
+                "source_refs": [
+                  "SRC-01",
+                  "SRC-02",
+                  "SRC-08"
+                ]
+              },
+              {
+                "type": "video_segment",
+                "heading": "Leadership Panel: Moving Beyond Isolated Pilots",
+                "body_markdown": "Watch the California Community Colleges Futures Summit discussion on how chancellors and academic leaders structure system-wide AI mobilization.",
+                "video_embed": {
+                  "source_id": "SRC-10",
+                  "youtube_id": "1XuT1g18MaE",
+                  "start_seconds": 120,
+                  "end_seconds": 480
+                },
+                "source_refs": [
+                  "SRC-03",
+                  "SRC-10"
+                ]
+              }
+            ],
+            "guided_drill": {
+              "prompt": "A department chair asks to purchase a $25,000 AI automated advising chatbot because 'students are asking for 24/7 help.' Using the Two-Foundation Governance Model, list two questions your Steering Committee must require before reviewing the vendor.",
+              "hint": "Focus on measurable strategic outcomes (retention/completion) and risk-tier boundaries (human-in-the-loop vs. consequential advising decisions).",
+              "model_response": "1) Outcome Traceability: Which specific institutional completion or retention metric does this address, and what is our baseline? 2) Risk & Human-in-the-Loop Control: How does the workflow ensure AI only handles navigation/FAQ routing while escalating academic probation, financial aid eligibility, or degree-audit decisions to human advisors?"
+            }
+          }
+        ]
+      },
+      {
+        "module_id": "MOD-02",
+        "title": "Module 2: Transforming Teaching, Learning & Gateway Courses",
+        "target_personas": [
+          "all",
+          "role_faculty",
+          "role_exec"
+        ],
+        "difficulty_level": "intermediate",
+        "lessons": [
+          {
+            "lesson_id": "LES-02-01",
+            "title": "From AI Policing to Faculty Agency & Course Companions",
+            "content_blocks": [
+              {
+                "type": "narrative",
+                "heading": "Moving Faculty from Anxiety to Agency",
+                "body_markdown": "CCCCO's *AI in Teaching and Learning: Building Local Frameworks* (Aug 2026) and Achieving the Dream emphasize that punitive AI-detection approaches fail equity goals\u2014disproportionately flagging multilingual and neurodivergent learners. Sustainable transformation invests in **faculty AI literacy** and redesigned, authentic assessments.",
+                "source_refs": [
+                  "SRC-01",
+                  "SRC-03"
+                ]
+              },
+              {
+                "type": "case_study",
+                "heading": "Working Proof of Concept: The ENG 119 Course Companion",
+                "body_markdown": "Rather than deploying an unvetted live chatbot in front of students, WCCCD demonstrated a **build-time AI pattern**: AI analyzed the official ENG 119 syllabus once to generate a self-contained practice app featuring 6 quiz-prep modules and 4 essay-coaching workshops. It cannot write a student's paper, requires zero login, works offline on low-bandwidth devices, and collects **zero student PII** (eliminating FERPA exposure).",
+                "source_refs": [
+                  "SRC-02"
+                ]
+              }
+            ],
+            "guided_drill": {
+              "prompt": "Identify one high-enrollment gateway course at your institution (e.g., College Algebra, English Composition, Anatomy & Physiology) and describe how a practice-only Course Companion could reclaim classroom time.",
+              "hint": "Think about repetitive foundational drills vs. higher-order seminar coaching.",
+              "model_response": "In Gateway English or College Algebra, offloading vocabulary drills, thesis-structure checks, or step-by-step problem scaffolding to an offline-capable Course Companion frees instructors to spend class and office hours on individualized feedback and critical reasoning."
+            }
+          }
+        ]
+      },
+      {
+        "module_id": "MOD-03",
+        "title": "Module 3: Student Services, Equity & Workforce Alignment",
+        "target_personas": [
+          "all",
+          "role_student_services",
+          "role_exec"
+        ],
+        "difficulty_level": "intermediate",
+        "lessons": [
+          {
+            "lesson_id": "LES-03-01",
+            "title": "'AI First, Human Always' in Student Support & Workforce Pathways",
+            "content_blocks": [
+              {
+                "type": "case_study",
+                "heading": "Measurable Operational Impact: Forsyth Tech & NC Community Colleges",
+                "body_markdown": "Forsyth Tech Community College's *'AI First, Human Always'* framework and North Carolina Community College pilots demonstrate how AI at the communication and navigation layer can save over **200,000 staff minutes** while pushing enrollment to multi-year highs\u2014freeing human advisors for high-touch holistic coaching.",
+                "source_refs": [
+                  "SRC-07",
+                  "SRC-09"
+                ]
+              },
+              {
+                "type": "key_framework",
+                "heading": "Dynamic Labor Market & Credential Alignment",
+                "body_markdown": "Jobs for the Future (JFF) and AACC's *Resilient by Design* highlight that community colleges must embed AI literacy across *all* career and technical pathways\u2014not just computer science\u2014by partnering with regional employers to map stackable micro-credentials to shifting AI-augmented roles.",
+                "source_refs": [
+                  "SRC-06",
+                  "SRC-07"
+                ]
+              }
+            ],
+            "guided_drill": {
+              "prompt": "Select one student-facing administrative bottleneck (e.g., FAFSA verification follow-ups, transfer credit evaluation, or registration holds) and design a 'human-in-the-loop' AI pilot.",
+              "hint": "Separate routine status nudges from exception resolution.",
+              "model_response": "Use AI-assisted multilingual SMS/email nudges to guide students through missing FAFSA documents, while automatically routing complex dependency overrides or satisfactory academic progress (SAP) appeals directly to a financial aid specialist."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "assessment_engine": {
+    "level_1_recall": [
+      {
+        "question_id": "Q1-01",
+        "module_ref": "MOD-01",
+        "question_text": "According to EDUCAUSE's 2026 research cited in the framework, what percentage of higher education professionals use AI for work versus those aware of an institutional AI policy?",
+        "options": [
+          "94% use AI at work, while only 54% are aware of an institutional policy",
+          "54% use AI at work, while 94% are aware of an institutional policy",
+          "75% use AI at work, and 75% have completed formal governance training",
+          "40% use AI at work, and 10% operate under a formal policy"
+        ],
+        "correct_index": 0,
+        "explanation": "EDUCAUSE 2026 findings show 94% workplace adoption contrasted with 54% policy awareness\u2014defining the immediate governance gap community colleges must close.",
+        "source_refs": [
+          "SRC-02",
+          "SRC-05"
+        ]
+      },
+      {
+        "question_id": "Q1-02",
+        "module_ref": "MOD-01",
+        "question_text": "What is the permanent ethical boundary ('red line') established in the WCCCD AI Adoption Framework and NIST AI RMF risk model?",
+        "options": [
+          "AI tools must never be used in gateway English or math courses",
+          "AI does not make consequential decisions about people",
+          "Only Information Technology staff may pilot generative AI tools",
+          "All AI applications must run exclusively on local on-premise servers"
+        ],
+        "correct_index": 1,
+        "explanation": "While AI may assist with communication, drafting, and navigation, human professionals must retain authority over all consequential decisions affecting students and employees.",
+        "source_refs": [
+          "SRC-02",
+          "SRC-08"
+        ]
+      },
+      {
+        "question_id": "Q1-03",
+        "module_ref": "MOD-02",
+        "question_text": "How does the ENG 119 Course Companion architecture eliminate FERPA exposure and runtime AI API costs?",
+        "options": [
+          "By routing all student essays through an encrypted third-party cloud LMS",
+          "By using AI once at build time to compile a static, offline-capable HTML app that stores progress locally on the student's device",
+          "By disabling all interactive quizzes and providing a printable PDF syllabus",
+          "By requiring students to log in with personal social media accounts"
+        ],
+        "correct_index": 1,
+        "explanation": "AI performs the instructional design work once at build time; the resulting single-page app runs client-side with localStorage persistence and zero student PII collection.",
+        "source_refs": [
+          "SRC-02"
+        ]
+      }
+    ],
+    "level_2_comprehension": [
+      {
+        "prompt_id": "Q2-01",
+        "concept_prompt": "In your own words, explain why T3 Advisory and Achieving the Dream caution against 'technology-first' AI procurement, and describe how anchoring use cases in institutional Action Priorities prevents 'Pilot Purgatory.'",
+        "self_check_rubric": [
+          "Explains the risk of buying disconnected tools without measurable student-success outcomes",
+          "Connects AI initiatives directly to strategic priorities (enrollment, retention, completion, workforce)",
+          "Identifies the role of cross-functional governance (Steering Committee) in scaling pilots"
+        ],
+        "exemplar_explanation": "Technology-first buying produces isolated experiments that fail to scale because they lack executive sponsorship, data standards, and faculty buy-in. Anchoring every AI use case in existing strategic priorities ensures resources target proven student-success bottlenecks with clear baseline and post-pilot metrics."
+      }
+    ],
+    "level_3_applied_scenarios": [
+      {
+        "scenario_id": "SCEN-01",
+        "situation_context": "Mid-semester, your Institutional Research team discovers that three different student-support offices have independently connected free consumer AI chatbots to public web pages, and an academic division wants to pilot an AI auto-grader for placement essays.",
+        "decision_prompt": "As a member of the AI Steering Committee, which sequence of actions best applies the national and district governance frameworks?",
+        "choices": [
+          {
+            "label": "Issue an immediate campus-wide ban on all AI tools for 12 months while IT drafts a 100-page policy manual.",
+            "impact_analysis": "Suboptimal: Drives usage underground (widening the 94%/54% shadow-AI gap) and stalls legitimate student-support efficiency gains.",
+            "is_optimal": false
+          },
+          {
+            "label": "Issue an interim Acceptable Use Guideline + approved-tools tier list immediately, inventory existing chatbots for PII exposure, and halt autonomous placement auto-grading under the 'consequential decisions about people' rule while permitting human-reviewed rubric assistance.",
+            "impact_analysis": "Optimal: Balances immediate risk containment with governed innovation, preserving human authority over high-stakes placement decisions while supporting safe communication pilots.",
+            "is_optimal": true
+          },
+          {
+            "label": "Approve both the consumer chatbots and autonomous placement grading immediately to position the college as an AI innovator.",
+            "impact_analysis": "High Risk: Creates severe FERPA, equity, and accreditation liability by allowing unvetted tools to make consequential student placement decisions.",
+            "is_optimal": false
+          }
+        ]
+      }
+    ],
+    "level_4_competency_gate": {
+      "required_deliverable_widget_id": "IMPL-WIDGET-02",
+      "minimum_completion_pct": 100,
+      "acceptance_criteria": [
+        {
+          "criterion_id": "CRIT-01",
+          "description": "Complete the 5-Pillar Institutional AI Readiness Diagnostic across all governance, teaching, student services, workforce, and data dimensions.",
+          "validation_rule": "diagnostic_completed"
+        },
+        {
+          "criterion_id": "CRIT-02",
+          "description": "Configure and generate a customized 12-Month Institutional AI Implementation Roadmap tailored to your institution's profile.",
+          "validation_rule": "roadmap_generated"
+        },
+        {
+          "criterion_id": "CRIT-03",
+          "description": "Draft and review an Institutional AI Acceptable Use & Governance Charter in the Document Builder.",
+          "validation_rule": "charter_generated"
+        }
+      ]
+    }
+  },
+  "implementation_studio": {
+    "workspace_title": "Institutional AI Transformation Studio",
+    "workspace_intro": "Apply the synthesized frameworks from ATD, EDUCAUSE, CCCCO, T3 Advisory, JFF, NIST, and WCCCD to diagnose your institution's readiness, generate a phased 12-month implementation roadmap, and assemble an executive Acceptable Use & Governance Charter.",
+    "widgets": [
+      {
+        "widget_id": "IMPL-WIDGET-01",
+        "widget_type": "maturity_diagnostic",
+        "title": "1. Institutional AI Readiness & Maturity Diagnostic (5 Pillars)",
+        "description": "Score your college from 1 (Ad-Hoc / Unstarted) to 5 (Systemic / Outcome-Validated) across five core transformation pillars.",
+        "config": {
+          "pillars": [
+            {
+              "id": "pil_gov",
+              "name": "Governance, Policy & Risk Tiers",
+              "source_ref": "SRC-02",
+              "question": "Does your institution have an active cross-functional AI Steering Committee, an issued Acceptable Use Guideline, and clear risk tiers prohibiting autonomous AI decisions about people?",
+              "anchors": [
+                "1: No policy or committee",
+                "2: Informal working group only",
+                "3: Interim guidelines drafted",
+                "4: Approved risk-tier policy & approved tools",
+                "5: Fully audited governance & agentic controls"
+              ]
+            },
+            {
+              "id": "pil_tl",
+              "name": "Teaching, Learning & Faculty Agency",
+              "source_ref": "SRC-03",
+              "question": "Are faculty supported with ongoing AI pedagogical training, syllabus guidance, and low-risk Course Companions rather than punitive AI-detection policing?",
+              "anchors": [
+                "1: Policing/ban focus only",
+                "2: Isolated faculty workshops",
+                "3: Voluntary AI fellows/communities",
+                "4: Structured PD & gateway course pilots",
+                "5: Systemic curriculum & assessment redesign"
+              ]
+            },
+            {
+              "id": "pil_ss",
+              "name": "Student Services & Holistic Advising",
+              "source_ref": "SRC-01",
+              "question": "Are AI tools piloted in high-impact student support areas (financial aid, advising triage, basic needs navigation) with measurable equity and retention metrics?",
+              "anchors": [
+                "1: No student-service AI pilots",
+                "2: Uncoordinated vendor chatbots",
+                "3: Single-department communication pilot",
+                "4: Measured multi-service pilots ('Human Always')",
+                "5: Integrated proactive student success ecosystem"
+              ]
+            },
+            {
+              "id": "pil_wf",
+              "name": "Workforce & Regional Employer Alignment",
+              "source_ref": "SRC-06",
+              "question": "Are CTE and workforce programs actively integrating AI competencies and stackable credentials co-designed with regional employers?",
+              "anchors": [
+                "1: Static legacy curricula",
+                "2: Advisory board discussions only",
+                "3: Isolated AI elective courses",
+                "4: Employer-mapped AI modules across CTE",
+                "5: Dynamic labor-market-aligned credential pathways"
+              ]
+            },
+            {
+              "id": "pil_it",
+              "name": "Data Governance, IT & Privacy Architecture",
+              "source_ref": "SRC-05",
+              "question": "Has IT established data classification rules (FERPA/PII boundaries), vetted enterprise AI licenses, and zero-PII deployment standards?",
+              "anchors": [
+                "1: Shadow AI on consumer accounts",
+                "2: Basic security advisory issued",
+                "3: Enterprise license pilot for staff",
+                "4: Formal data governance & FERPA guardrails",
+                "5: Mature institutional intelligence & API governance"
+              ]
+            }
+          ],
+          "scoring_tiers": [
+            {
+              "min_avg": 1.0,
+              "max_avg": 2.1,
+              "label": "Stage 1: Emerging / Experimentation",
+              "summary": "High shadow-AI exposure. Immediate priority is issuing an interim Acceptable Use Guideline, forming a Steering Committee from existing roles, and launching 1\u20132 zero-PII communication/course pilots."
+            },
+            {
+              "min_avg": 2.2,
+              "max_avg": 3.5,
+              "label": "Stage 2: Developing / Structured Pilot",
+              "summary": "Foundational awareness exists, but risk of 'Pilot Purgatory.' Focus on formalizing risk tiers, scaling gateway Course Companions, and tying every pilot to baseline KPIs."
+            },
+            {
+              "min_avg": 3.6,
+              "max_avg": 5.0,
+              "label": "Stage 3: Transformative / Systemic Scale",
+              "summary": "Strong governance and operational readiness. Focus on cross-division workforce alignment, agentic capability controls, and longitudinal student-completion validation."
+            }
+          ]
+        }
+      },
+      {
+        "widget_id": "IMPL-WIDGET-02",
+        "widget_type": "roadmap_generator",
+        "title": "2. Customized 12-Month AI Implementation Roadmap Generator",
+        "description": "Configure your institution's parameters below to generate a prioritized, phased 12-month execution plan.",
+        "config": {
+          "intake_fields": [
+            {
+              "id": "inst_name",
+              "label": "Institution / District Name",
+              "type": "text",
+              "placeholder": "e.g., Wayne County Community College District"
+            },
+            {
+              "id": "inst_size",
+              "label": "Institution Profile",
+              "type": "select",
+              "options": [
+                "Single-Campus Rural/Suburban College",
+                "Multi-Campus Urban District",
+                "Statewide System / Consortium"
+              ]
+            },
+            {
+              "id": "top_priority",
+              "label": "Primary Strategic Driver",
+              "type": "select",
+              "options": [
+                "Gateway Course Persistence & Completion",
+                "Student Services & Financial Aid Efficiency",
+                "Regional Workforce & AI Credential Alignment",
+                "District-Wide Governance & Risk Containment"
+              ]
+            },
+            {
+              "id": "budget_posture",
+              "label": "Resource & Staffing Posture",
+              "type": "select",
+              "options": [
+                "Reallocate Existing Staff & Zero-Cost Tools (Lean)",
+                "Targeted Grant / Innovation Seed Funding",
+                "Dedicated Enterprise Transformation Investment"
+              ]
+            }
+          ],
+          "phases": [
+            {
+              "phase_id": "P1",
+              "timeframe": "Days 1\u201330 \u00b7 Foundation & Quick Containment",
+              "initiatives": [
+                {
+                  "id": "INIT-01",
+                  "title": "Charter Cross-Functional AI Steering Committee (from existing roles)",
+                  "owner": "Chancellor / President & Cabinet",
+                  "deliverable": "Committee Charter & Priority Alignment Matrix",
+                  "source_ref": "SRC-02"
+                },
+                {
+                  "id": "INIT-02",
+                  "title": "Issue Interim Acceptable Use Guideline & Approved-Tools List",
+                  "owner": "IT Security & Academic Senate",
+                  "deliverable": "Published Interim AUP Closing the 94%/54% Policy Gap",
+                  "source_ref": "SRC-05"
+                }
+              ]
+            },
+            {
+              "phase_id": "P2",
+              "timeframe": "Days 31\u201390 \u00b7 First Live Low-Risk Pilots",
+              "initiatives": [
+                {
+                  "id": "INIT-03",
+                  "title": "Deploy Zero-PII Course Companion in 1\u20132 Gateway Courses (e.g., ENG 119 / Algebra)",
+                  "owner": "Academic Affairs & Faculty Leads",
+                  "deliverable": "Live Offline-Capable Practice App + Accessibility Audit",
+                  "source_ref": "SRC-02"
+                },
+                {
+                  "id": "INIT-04",
+                  "title": "Launch Human-in-the-Loop Financial Aid / Advising Communication Pilot",
+                  "owner": "Student Services & Enrollment Management",
+                  "deliverable": "90-Day Pilot Charter with Baseline Response & Retention KPIs",
+                  "source_ref": "SRC-09"
+                }
+              ]
+            },
+            {
+              "phase_id": "P3",
+              "timeframe": "Months 4\u20136 \u00b7 Faculty Enablement & Data Governance",
+              "initiatives": [
+                {
+                  "id": "INIT-05",
+                  "title": "Roll Out Role-Based AI Literacy Micro-Training for Faculty & Staff",
+                  "owner": "Center for Teaching & Learning / HR",
+                  "deliverable": "4 Role-Specific PD Tracks (Cabinet, Faculty, Advising, IT)",
+                  "source_ref": "SRC-03"
+                },
+                {
+                  "id": "INIT-06",
+                  "title": "Establish Capability-Based Governance for Embedded Vendor AI Agents",
+                  "owner": "IT Procurement & Data Governance Workgroup",
+                  "deliverable": "Vendor AI Review Checklist & Agentic Risk Tier Standards",
+                  "source_ref": "SRC-08"
+                }
+              ]
+            },
+            {
+              "phase_id": "P4",
+              "timeframe": "Months 7\u201312 \u00b7 Workforce Scaling & Outcome Validation",
+              "initiatives": [
+                {
+                  "id": "INIT-07",
+                  "title": "Co-Design Stackable AI Workforce Modules with Regional Employers",
+                  "owner": "Workforce & Continuing Education",
+                  "deliverable": "Employer-Validated Curriculum Updates in 3 High-Demand Pathways",
+                  "source_ref": "SRC-06"
+                },
+                {
+                  "id": "INIT-08",
+                  "title": "Conduct Annual Outcome Audit & Publish Year-2 Strategic Plan",
+                  "owner": "Institutional Research & Steering Committee",
+                  "deliverable": "Board Briefing on Completion, Equity & Staff Hours Saved",
+                  "source_ref": "SRC-01"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "widget_id": "IMPL-WIDGET-03",
+        "widget_type": "document_builder",
+        "title": "3. Institutional AI Governance & Acceptable Use Charter Builder",
+        "description": "Generate an executive-ready governance charter customized with your institution's name, risk guardrails, and review cadence.",
+        "config": {
+          "fields": [
+            {
+              "id": "sponsor_title",
+              "label": "Executive Sponsor / Committee Chair",
+              "type": "text",
+              "placeholder": "e.g., Vice Chancellor for Academic Affairs & CIO"
+            },
+            {
+              "id": "review_cycle",
+              "label": "Policy Review Cadence",
+              "type": "select",
+              "options": [
+                "Quarterly (Every 90 Days)",
+                "Semi-Annual (Each Academic Term)",
+                "Annual Board Review"
+              ]
+            },
+            {
+              "id": "data_rule",
+              "label": "Student & Institutional Data Rule",
+              "type": "select",
+              "options": [
+                "Strict Prohibition: Never enter FERPA/PII data into unapproved public AI tools",
+                "Enterprise Tenant Only: PII permitted strictly inside FERPA-compliant licensed environments"
+              ]
+            },
+            {
+              "id": "faculty_stance",
+              "label": "Classroom & Assessment Stance",
+              "type": "select",
+              "options": [
+                "Instructor-Defined Syllabi Tiers (Prohibited / Assisted / Integrated) + Practice-Only Companions",
+                "Department-Standardized AI Literacy Rubrics Across Gateway Courses"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "outcome_validation": {
+    "kpi_definitions": [
+      {
+        "kpi_id": "KPI-01",
+        "metric_name": "Institutional Policy Awareness Rate",
+        "baseline_prompt": "Current % (National EDUCAUSE baseline: 54%)",
+        "target_prompt": "Target % (e.g., >90% within 90 days)",
+        "measurement_timeframe": "90_days"
+      },
+      {
+        "kpi_id": "KPI-02",
+        "metric_name": "Gateway Course Persistence / DFW Reduction",
+        "baseline_prompt": "Current gateway course pass rate %",
+        "target_prompt": "Target pass rate % with Course Companion",
+        "measurement_timeframe": "12_months"
+      },
+      {
+        "kpi_id": "KPI-03",
+        "metric_name": "Administrative & Advising Staff Hours Reclaimed",
+        "baseline_prompt": "Current manual hours/week on routine triage",
+        "target_prompt": "Target hours redirected to high-touch coaching",
+        "measurement_timeframe": "90_days"
+      },
+      {
+        "kpi_id": "KPI-04",
+        "metric_name": "Workforce Pathways Updated with Employer AI Skills",
+        "baseline_prompt": "Current # of CTE programs updated",
+        "target_prompt": "Target # of stackable pathways launched",
+        "measurement_timeframe": "12_months"
+      }
+    ]
+  }
+};
+
+const L2I = {
+  spec: null,
+  state: {
+    persona: 'all',
+    completedLessons: [],
+    quizAnswers: {},
+    comprehensionNote: '',
+    scenarioChoice: null,
+    diagnosticScores: {},
+    roadmapInputs: {
+      inst_name: 'Wayne County Community College District',
+      inst_size: 'Multi-Campus Urban District',
+      top_priority: 'Gateway Course Persistence & Completion',
+      budget_posture: 'Reallocate Existing Staff & Zero-Cost Tools (Lean)'
+    },
+    roadmapGenerated: false,
+    charterInputs: {
+      sponsor_title: 'Vice Chancellor for Academic Affairs & CIO',
+      review_cycle: 'Quarterly (Every 90 Days)',
+      data_rule: 'Strict Prohibition: Never enter FERPA/PII data into unapproved public AI tools',
+      faculty_stance: 'Instructor-Defined Syllabi Tiers (Prohibited / Assisted / Integrated) + Practice-Only Companions'
+    },
+    charterGenerated: false,
+    kpis: {}
+  },
+
+  Boot: {
+    init() {
+      try {
+        L2I.spec = window.L2I_SPEC;
+        L2I.State.load();
+        document.getElementById('app-title').textContent = L2I.spec.app_metadata.title;
+        document.getElementById('app-subtitle').textContent = L2I.spec.app_metadata.subtitle;
+        document.getElementById('app-disclaimer').textContent = L2I.spec.app_metadata.branding.disclaimer_text;
+
+        const pSelect = document.getElementById('persona-filter');
+        pSelect.innerHTML = '';
+        L2I.spec.personas.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.label;
+          if (p.id === L2I.state.persona) opt.selected = true;
+          pSelect.appendChild(opt);
+        });
+        pSelect.addEventListener('change', e => {
+          L2I.state.persona = e.target.value;
+          L2I.State.save();
+          L2I.Render.all();
+        });
+
+        L2I.Render.all();
+      } catch (err) {
+        document.getElementById('app-title').textContent = 'Initialization Error';
+        document.getElementById('app-subtitle').textContent = err.message;
+        console.error(err);
+      }
+    }
+  },
+
+  State: {
+    key() { return 'l2i_state_' + L2I.spec.app_metadata.project_id; },
+    load() {
+      try {
+        const saved = localStorage.getItem(this.key());
+        if (saved) Object.assign(L2I.state, JSON.parse(saved));
+      } catch (e) {}
+    },
+    save() {
+      try { localStorage.setItem(this.key(), JSON.stringify(L2I.state)); } catch (e) {}
+      L2I.Render.progressStrip();
+      L2I.Render.level4Gate();
+    },
+    reset() {
+      if (confirm('Clear all locally saved diagnostic scores, quiz answers, and roadmap settings?')) {
+        try { localStorage.removeItem(this.key()); } catch (e) {}
+        location.reload();
+      }
+    },
+    exportJSON() {
+      const blob = new Blob([JSON.stringify(L2I.state, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'l2i-user-progress-state.json';
+      a.click();
+    }
+  },
+
+  Router: {
+    switchTab(tabId) {
+      document.querySelectorAll('.workspace-view').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('tab-' + tabId).style.display = 'block';
+      document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+    }
+  },
+
+  Citations: {
+    badges(refs) {
+      if (!refs || !refs.length) return '';
+      return refs.map(id => `<button class="cite-badge" onclick="L2I.Citations.open('${id}')">${id}</button>`).join('');
+    },
+    open(sourceId) {
+      const src = L2I.spec.source_registry.find(s => s.source_id === sourceId);
+      if (!src) return;
+      document.getElementById('drawer-id').textContent = src.source_id + ' · ' + src.source_type;
+      document.getElementById('drawer-title').textContent = src.title;
+      document.getElementById('drawer-author').textContent = src.author_or_org;
+      document.getElementById('drawer-date').textContent = src.publication_date;
+      document.getElementById('drawer-rights').textContent = src.rights_classification;
+      document.getElementById('drawer-notes').textContent = src.conflicts_or_notes;
+      document.getElementById('drawer-link').href = src.url_or_ref;
+      document.getElementById('citation-drawer').classList.add('open');
+    },
+    close() {
+      document.getElementById('citation-drawer').classList.remove('open');
+    }
+  },
+
+  Render: {
+    all() {
+      this.overview();
+      this.learning();
+      this.assessment();
+      this.implementation();
+      this.validation();
+      this.progressStrip();
+      this.level4Gate();
+    },
+
+    overview() {
+      const lc = L2I.spec.learning_center;
+      document.getElementById('overview-purpose').textContent = lc.overview.purpose;
+      document.getElementById('overview-prereqs').innerHTML = lc.overview.prerequisites.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('overview-outcomes').innerHTML = lc.overview.expected_outcomes.map(o => `<li>${o}</li>`).join('');
+
+      document.getElementById('glossary-list').innerHTML = lc.glossary.map(g => `
+        <div style="margin-bottom:0.85rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);">
+          <strong>${g.term}</strong> ${L2I.Citations.badges(g.source_refs)}
+          <div style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">${g.definition}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('source-registry-list').innerHTML = L2I.spec.source_registry.map(s => `
+        <div style="padding:0.75rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <button class="cite-badge" onclick="L2I.Citations.open('${s.source_id}')">${s.source_id}</button>
+            <strong>${s.title}</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;">${s.author_or_org} (${s.publication_date}) — ${s.conflicts_or_notes}</div>
+          </div>
+          <a href="${s.url_or_ref}" target="_blank" rel="noopener noreferrer" class="btn btn-light" style="font-size:0.78rem;">Source ↗</a>
+        </div>
+      `).join('');
+    },
+
+    learning() {
+      const container = document.getElementById('modules-container');
+      const persona = L2I.state.persona;
+      const filtered = L2I.spec.learning_center.modules.filter(m => persona === 'all' || m.target_personas.includes(persona));
+
+      container.innerHTML = filtered.map(mod => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <h2 style="margin:0;">${mod.title}</h2>
+            <span class="tag">Level: ${mod.difficulty_level}</span>
+          </div>
+          ${mod.lessons.map(les => {
+            const isDone = L2I.state.completedLessons.includes(les.lesson_id);
+            return `
+              <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                  <h3 style="margin:0;">${les.title}</h3>
+                  <button class="btn ${isDone ? 'btn-primary' : 'btn-light'}" onclick="L2I.Actions.toggleLesson('${les.lesson_id}')">
+                    ${isDone ? '✓ Lesson Completed' : 'Mark Lesson Complete'}
+                  </button>
+                </div>
+                ${les.content_blocks.map(blk => `
+                  <div class="${blk.type === 'key_framework' ? 'callout' : blk.type === 'case_study' ? 'callout callout-blue' : ''}" style="margin-top:0.85rem;">
+                    <strong>${blk.heading}</strong> ${L2I.Citations.badges(blk.source_refs)}
+                    <p style="margin:0.4rem 0 0;white-space:pre-line;">${blk.body_markdown}</p>
+                    ${blk.video_embed ? `
+                      <div style="margin-top:0.75rem;padding:0.75rem;background:#0F172A;color:#fff;border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                        <span style="font-size:0.85rem;">▶ Embedded Panel Segment (${Math.floor(blk.video_embed.start_seconds/60)}:00 – ${Math.floor(blk.video_embed.end_seconds/60)}:00)</span>
+                        <a href="https://www.youtube.com/watch?v=${blk.video_embed.youtube_id}&t=${blk.video_embed.start_seconds}s" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="font-size:0.8rem;">Watch Timestamped Segment on YouTube ↗</a>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+                ${les.guided_drill ? `
+                  <div class="drill-box">
+                    <strong>Applied Leadership Drill:</strong>
+                    <p style="margin:0.35rem 0;">${les.guided_drill.prompt}</p>
+                    <details style="margin-top:0.5rem;">
+                      <summary style="cursor:pointer;font-weight:600;color:var(--primary);font-size:0.85rem;">Reveal Model Response &amp; Guidance</summary>
+                      <p style="margin:0.5rem 0 0;font-size:0.88rem;color:#1E293B;">${les.guided_drill.model_response}</p>
+                    </details>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    },
+
+    assessment() {
+      const ae = L2I.spec.assessment_engine;
+      document.getElementById('quiz-container').innerHTML = ae.level_1_recall.map((q, idx) => {
+        const chosen = L2I.state.quizAnswers[q.question_id];
+        return `
+          <div style="margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+            <p style="font-weight:600;">${idx + 1}. ${q.question_text} ${L2I.Citations.badges(q.source_refs)}</p>
+            ${q.options.map((opt, oIdx) => `
+              <label class="option-label">
+                <input type="radio" name="${q.question_id}" ${chosen === oIdx ? 'checked' : ''} onchange="L2I.Actions.answerQuiz('${q.question_id}', ${oIdx})">
+                ${opt}
+              </label>
+            `).join('')}
+            ${chosen !== undefined ? `
+              <div class="feedback-box ${chosen === q.correct_index ? 'feedback-ok' : 'feedback-warn'}">
+                <strong>${chosen === q.correct_index ? '✓ Correct:' : '✕ Review:'}</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const q2 = ae.level_2_comprehension[0];
+      document.getElementById('comprehension-container').innerHTML = `
+        <p style="font-size:0.9rem;">${q2.concept_prompt}</p>
+        <textarea rows="4" style="width:100%;" placeholder="Write your synthesis here (saved locally in your browser)..." oninput="L2I.state.comprehensionNote=this.value;L2I.State.save();">${L2I.state.comprehensionNote}</textarea>
+        <details style="margin-top:0.75rem;">
+          <summary style="cursor:pointer;font-weight:600;color:var(--primary);font-size:0.85rem;">Compare Against Exemplar Rubric</summary>
+          <p style="font-size:0.85rem;margin-top:0.5rem;">${q2.exemplar_explanation}</p>
+        </details>
+      `;
+
+      const sc = ae.level_3_applied_scenarios[0];
+      document.getElementById('scenario-container').innerHTML = `
+        <p style="font-size:0.88rem;background:#F1F5F9;padding:0.75rem;border-radius:6px;"><strong>Scenario:</strong> ${sc.situation_context}</p>
+        <p style="font-weight:600;font-size:0.9rem;">${sc.decision_prompt}</p>
+        ${sc.choices.map((c, idx) => `
+          <label class="option-label">
+            <input type="radio" name="scen-01" ${L2I.state.scenarioChoice === idx ? 'checked' : ''} onchange="L2I.state.scenarioChoice=${idx};L2I.State.save();L2I.Render.assessment();">
+            ${c.label}
+          </label>
+        `).join('')}
+        ${L2I.state.scenarioChoice !== null ? `
+          <div class="feedback-box ${sc.choices[L2I.state.scenarioChoice].is_optimal ? 'feedback-ok' : 'feedback-warn'}">
+            ${sc.choices[L2I.state.scenarioChoice].impact_analysis}
+          </div>
+        ` : ''}
+      `;
+    },
+
+    implementation() {
+      const studio = L2I.spec.implementation_studio;
+      document.getElementById('impl-title').textContent = studio.workspace_title;
+      document.getElementById('impl-intro').textContent = studio.workspace_intro;
+
+      const container = document.getElementById('widgets-container');
+      container.innerHTML = '';
+
+      studio.widgets.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        if (w.widget_type === 'maturity_diagnostic') this.widgetDiagnostic(card, w);
+        if (w.widget_type === 'roadmap_generator') this.widgetRoadmap(card, w);
+        if (w.widget_type === 'document_builder') this.widgetCharter(card, w);
+        container.appendChild(card);
+      });
+    },
+
+    widgetDiagnostic(card, w) {
+      const scores = L2I.state.diagnosticScores;
+      const vals = Object.values(scores);
+      const avg = vals.length ? (vals.reduce((a,b) => a+b, 0) / vals.length) : 0;
+      const tier = w.config.scoring_tiers.find(t => avg >= t.min_avg && avg <= t.max_avg);
+
+      card.innerHTML = `
+        <h3>${w.title}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${w.description}</p>
+        ${w.config.pillars.map(p => `
+          <div class="pillar-row">
+            <div><strong>${p.name}</strong> ${L2I.Citations.badges([p.source_ref])}</div>
+            <div style="font-size:0.86rem;color:var(--text-muted);margin:0.2rem 0;">${p.question}</div>
+            <div class="score-buttons">
+              ${p.anchors.map((anc, idx) => {
+                const val = idx + 1;
+                const sel = scores[p.id] === val ? 'selected' : '';
+                return `<button class="score-btn ${sel}" onclick="L2I.Actions.setDiagnostic('${p.id}', ${val})">${anc}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+        ${vals.length === w.config.pillars.length && tier ? `
+          <div class="callout" style="margin-top:1rem;">
+            <strong>Diagnostic Result: ${avg.toFixed(1)} / 5.0 — ${tier.label}</strong>
+            <p style="margin:0.35rem 0 0;">${tier.summary}</p>
+          </div>
+        ` : `<p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.75rem;">Score all 5 pillars above to unlock your institutional maturity classification.</p>`}
+      `;
+    },
+
+    widgetRoadmap(card, w) {
+      const inp = L2I.state.roadmapInputs;
+      card.innerHTML = `
+        <h3>${w.title}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${w.description}</p>
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div>
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:0.25rem;">Institution / District Name</label>
+            <input type="text" style="width:100%;" value="${inp.inst_name}" oninput="L2I.state.roadmapInputs.inst_name=this.value;L2I.State.save();">
+          </div>
+          <div>
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:0.25rem;">Primary Strategic Driver</label>
+            <select style="width:100%;" onchange="L2I.state.roadmapInputs.top_priority=this.value;L2I.State.save();">
+              ${w.config.intake_fields[2].options.map(o => `<option ${inp.top_priority===o?'selected':''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="L2I.state.roadmapGenerated=true;L2I.State.save();L2I.Render.implementation();">Generate Tailored 12-Month Roadmap</button>
+        ${L2I.state.roadmapGenerated ? `
+          <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);">
+            <h4>12-Month AI Implementation Plan for ${inp.inst_name}</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted);"><strong>Anchor Priority:</strong> ${inp.top_priority}</p>
+            ${w.config.phases.map(ph => `
+              <div class="phase-block">
+                <strong>${ph.timeframe}</strong>
+                <ul style="margin:0.4rem 0;">
+                  ${ph.initiatives.map(it => `
+                    <li style="margin-bottom:0.35rem;font-size:0.88rem;">
+                      <strong>${it.title}</strong> ${L2I.Citations.badges([it.source_ref])}<br>
+                      <span style="color:var(--text-muted);font-size:0.82rem;">Owner: ${it.owner} · Deliverable: ${it.deliverable}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    },
+
+    widgetCharter(card, w) {
+      const c = L2I.state.charterInputs;
+      const compiledText = `# INSTITUTIONAL AI GOVERNANCE & ACCEPTABLE USE CHARTER\n` +
+        `Institution: ${L2I.state.roadmapInputs.inst_name}\n` +
+        `Executive Sponsor: ${c.sponsor_title}\n` +
+        `Review Cadence: ${c.review_cycle}\n\n` +
+        `1. MISSION ALIGNMENT RULE\n` +
+        `Every AI pilot or procurement at ${L2I.state.roadmapInputs.inst_name} must trace to an approved institutional strategic priority (Primary Focus: ${L2I.state.roadmapInputs.top_priority}) and specify a measurable student-success or operational outcome.\n\n` +
+        `2. PERMANENT ETHICAL RED LINE\n` +
+        `AI tools may assist with communication, instructional practice, and administrative triage, but AI NEVER makes consequential decisions about people (admissions, financial aid eligibility, course grades, or personnel actions).\n\n` +
+        `3. DATA PRIVACY & FERPA BOUNDARY\n` +
+        `${c.data_rule}.\n\n` +
+        `4. TEACHING, LEARNING & ACADEMIC INTEGRITY\n` +
+        `${c.faculty_stance}.`;
+
+      card.innerHTML = `
+        <h3>${w.title}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${w.description}</p>
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div>
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:0.25rem;">Executive Sponsor / Chair</label>
+            <input type="text" style="width:100%;" value="${c.sponsor_title}" oninput="L2I.state.charterInputs.sponsor_title=this.value;L2I.State.save();">
+          </div>
+          <div>
+            <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:0.25rem;">Data &amp; FERPA Rule</label>
+            <select style="width:100%;" onchange="L2I.state.charterInputs.data_rule=this.value;L2I.State.save();">
+              ${w.config.fields[2].options.map(o => `<option ${c.data_rule===o?'selected':''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="L2I.state.charterGenerated=true;L2I.State.save();L2I.Render.implementation();">Compile Governance Charter</button>
+        ${L2I.state.charterGenerated ? `
+          <div style="margin-top:1rem;">
+            <div class="generated-doc">${compiledText}</div>
+          </div>
+        ` : ''}
+      `;
+    },
+
+    validation() {
+      const kpis = L2I.spec.outcome_validation.kpi_definitions;
+      document.getElementById('kpi-container').innerHTML = kpis.map(k => `
+        <div style="padding:0.85rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:0.75rem;align-items:center;">
+          <div>
+            <strong>${k.metric_name}</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Horizon: ${k.measurement_timeframe.replace('_',' ')}</div>
+          </div>
+          <input type="text" placeholder="${k.baseline_prompt}" value="${(L2I.state.kpis[k.kpi_id]||{}).baseline||''}" oninput="L2I.Actions.setKPI('${k.kpi_id}','baseline',this.value)">
+          <input type="text" placeholder="${k.target_prompt}" value="${(L2I.state.kpis[k.kpi_id]||{}).target||''}" oninput="L2I.Actions.setKPI('${k.kpi_id}','target',this.value)">
+        </div>
+      `).join('');
+    },
+
+    progressStrip() {
+      const totalLessons = L2I.spec.learning_center.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+      document.getElementById('stat-lessons').textContent = `${L2I.state.completedLessons.length} / ${totalLessons}`;
+
+      const qs = L2I.spec.assessment_engine.level_1_recall;
+      let correct = 0;
+      qs.forEach(q => { if (L2I.state.quizAnswers[q.question_id] === q.correct_index) correct++; });
+      document.getElementById('stat-quiz').textContent = `${correct} / ${qs.length}`;
+
+      const vals = Object.values(L2I.state.diagnosticScores);
+      document.getElementById('stat-readiness').textContent = vals.length ? `${(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)} / 5.0` : 'Not Scored';
+    },
+
+    level4Gate() {
+      const diagDone = Object.keys(L2I.state.diagnosticScores).length === 5;
+      const roadDone = L2I.state.roadmapGenerated;
+      const charDone = L2I.state.charterGenerated;
+      const allDone = diagDone && roadDone && charDone;
+
+      document.getElementById('stat-level4').textContent = allDone ? '✓ Competency Verified' : `${[diagDone, roadDone, charDone].filter(Boolean).length} / 3 Artifacts`;
+      document.getElementById('stat-level4').style.color = allDone ? 'var(--success)' : 'var(--primary)';
+
+      const list = document.getElementById('level4-checklist');
+      if (list) {
+        list.innerHTML = `
+          <li>${diagDone ? '✅' : '⬜'} <strong>Artifact 1:</strong> Complete 5-Pillar Institutional AI Readiness Diagnostic</li>
+          <li>${roadDone ? '✅' : '⬜'} <strong>Artifact 2:</strong> Generate Customized 12-Month Implementation Roadmap</li>
+          <li>${charDone ? '✅' : '⬜'} <strong>Artifact 3:</strong> Compile Institutional AI Governance &amp; Acceptable Use Charter</li>
+        `;
+      }
+    }
+  },
+
+  Actions: {
+    toggleLesson(id) {
+      const idx = L2I.state.completedLessons.indexOf(id);
+      if (idx >= 0) L2I.state.completedLessons.splice(idx, 1);
+      else L2I.state.completedLessons.push(id);
+      L2I.State.save();
+      L2I.Render.learning();
+    },
+    answerQuiz(qId, optIdx) {
+      L2I.state.quizAnswers[qId] = optIdx;
+      L2I.State.save();
+      L2I.Render.assessment();
+    },
+    setDiagnostic(pillarId, score) {
+      L2I.state.diagnosticScores[pillarId] = score;
+      L2I.State.save();
+      L2I.Render.implementation();
+    },
+    setKPI(kpiId, field, val) {
+      if (!L2I.state.kpis[kpiId]) L2I.state.kpis[kpiId] = {};
+      L2I.state.kpis[kpiId][field] = val;
+      L2I.State.save();
+    }
+  },
+
+  Exporter: {
+    downloadExecutiveBrief() {
+      const inp = L2I.state.roadmapInputs;
+      const vals = Object.values(L2I.state.diagnosticScores);
+      const avg = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) + ' / 5.0' : 'Not yet scored';
+      const md = `# Institutional AI Transformation Action Plan\n` +
+        `**Institution:** ${inp.inst_name}\n` +
+        `**Primary Strategic Priority:** ${inp.top_priority}\n` +
+        `**Institutional Readiness Score:** ${avg}\n\n` +
+        `## Executive Governance Guardrails\n` +
+        `- Executive Sponsor: ${L2I.state.charterInputs.sponsor_title}\n` +
+        `- Data Rule: ${L2I.state.charterInputs.data_rule}\n` +
+        `- Permanent Red Line: AI never makes consequential decisions about people.\n\n` +
+        `## 12-Month Implementation Phases\n` +
+        L2I.spec.implementation_studio.widgets[1].config.phases.map(p =>
+          `### ${p.timeframe}\n` + p.initiatives.map(i => `- **${i.title}** (${i.owner}) — Deliverable: ${i.deliverable} [${i.source_ref}]`).join('\n')
+        ).join('\n\n');
+
+      const blob = new Blob([md], {type: 'text/markdown'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Institutional-AI-Transformation-Plan.md';
+      a.click();
+    }
+  }
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => L2I.Boot.init());
+} else {
+  L2I.Boot.init();
+}
+</script>
+</body>
+</html>
